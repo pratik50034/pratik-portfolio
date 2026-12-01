@@ -8,9 +8,9 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { href: "https://github.com/Pranjal-Sahu21", icon: Github, label: "GitHub" },
-    { href: "https://www.linkedin.com/in/pranjal-sahu-/", icon: Linkedin, label: "LinkedIn" },
-    { href: "https://www.instagram.com/prsahu_21/", icon: Instagram, label: "Instagram" },
+    { href: "https://github.com/pratik50034", icon: Github, label: "GitHub" },
+    { href: "https://www.linkedin.com/in/pratik-kumar-4718b731a/", icon: Linkedin, label: "LinkedIn" },
+    { href: "https://www.instagram.com/pratik_32a/", icon: Instagram, label: "Instagram" },
   ];
 
   const quickLinks = [
@@ -19,18 +19,15 @@ export default function Footer() {
     { id: "projects", label: "Projects" },
   ];
 
+
   return (
     <footer className="w-full py-16 px-6 md:px-12 bg-input-bg/60 border-t border-primary/10 backdrop-blur-md relative z-20" role="contentinfo">
       <div className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 mb-12">
         {/* Brand Column */}
         <div className="md:col-span-5 flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <img 
-              src={logo} 
-              alt="Pranjal Sahu — Logo" 
-              className="w-8 h-8 p-0.5 bg-white border border-primary/20 rounded-full shadow-sm select-none" 
-            />
-            <h3 className="font-bebas text-2xl text-primary tracking-wide">PRANJAL SAHU</h3>
+           
+            <h3 className="font-bebas text-2xl text-primary tracking-wide">PRATIK KUMAR</h3>
           </div>
           <p className="font-inter text-muted-text text-[0.95rem] leading-relaxed max-w-sm">
             Crafting fast, interactive, and visually engaging web experiences with modern tech stacks. Focused on clean layouts and thoughtful engineering.
@@ -94,18 +91,18 @@ export default function Footer() {
               className="flex items-center gap-3 text-muted-text hover:text-primary text-[0.95rem] no-underline transition-colors duration-200"
             >
               <Mail size={16} className="text-primary/70 shrink-0" />
-              <span className="font-inter truncate">sahupranjal1619@gmail.com</span>
+              <span className="font-inter truncate">pratikkumar13122005@gmail.com</span>
             </a>
             <a
               href="tel:+918895596189"
               className="flex items-center gap-3 text-muted-text hover:text-primary text-[0.95rem] no-underline transition-colors duration-200"
             >
               <Phone size={16} className="text-primary/70 shrink-0" />
-              <span className="font-inter">+91 88955 96189</span>
+              <span className="font-inter">+91 9142148698</span>
             </a>
             <div className="flex items-center gap-3 text-muted-text text-[0.95rem]">
               <MapPin size={16} className="text-primary/70 shrink-0" />
-              <span className="font-inter">Rourkela, Odisha, India</span>
+              <span className="font-inter">Patna,Bihar,India</span>
             </div>
           </div>
         </div>
@@ -114,9 +111,12 @@ export default function Footer() {
       {/* Bottom Row */}
       <div className="max-w-[1100px] mx-auto border-t border-primary/10 pt-8 flex justify-center items-center">
         <p className="font-inter text-xs text-muted-text m-0 text-center">
-          &copy; {currentYear} Pranjal Sahu. All rights reserved.
+          &copy; {currentYear} Pratik Kumar. All rights reserved.
         </p>
       </div>
     </footer>
   );
 }
+
+
+

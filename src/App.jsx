@@ -5,6 +5,7 @@ import Journey from "./Journey";
 import Skills from "./Skills";
 import Certifications from "./Certifications";
 import Projects from "./Projects";
+import Experience from "./Experience";
 import Activity from "./Activity";
 import Contact from "./Contact";
 import Footer from "./Footer";
@@ -12,12 +13,11 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "./index.css";
 import Loader from "./Loader";
-import ChatBot from "./components/ChatBot";
 import { AnimatePresence } from "framer-motion";
 import { ThemeProvider } from "./context/ThemeContext";
 import { StatsProvider } from "./context/StatsContext";
 import { RESUME_LINK } from "./utils";
-import { playHoverSound, playClickSound, playSpeechSound } from "./utils/audio";
+
 
 
 function InnerApp() {
@@ -76,7 +76,7 @@ function InnerApp() {
         if (speechBubble) {
           if (speechBubble.textContent !== activeText) {
             speechBubble.textContent = activeText;
-            playSpeechSound();
+            return;
           }
         }
       } else {
@@ -116,7 +116,9 @@ function InnerApp() {
             currentHoverText = "Browse my certifications";
           } else if (sectionId === "projects") {
             currentHoverText = "See what I have built";
-          } else if (sectionId === "activity") {
+          }  else if (sectionId === "experience") {
+            currentHoverText = "Explore my experience and achievements";}
+           else if (sectionId === "activity") {
             currentHoverText = "Check out my coding stats";
           } else if (sectionId === "contact") {
             currentHoverText = "Let's get in touch";
@@ -130,34 +132,16 @@ function InnerApp() {
 
           if (text === "download cv" || href === RESUME_LINK || href.includes("1tKWvaG2YOVkODYJuIEg1eZFmE3GWVSCk") || href.includes("1_KrL-UboRRlkNhiWVrA_wacuLGYufBQm")) {
             currentHoverText = "Check out my resume!";
-          } else if (href.includes("1qTZDh-YNFfYueoBiOvY8lfRyYYu4eUFX") || text.includes("software engineer")) {
-            currentHoverText = "HackerRank Software Engineer: Demonstrated core software engineering skills and algorithmic problem solving!";
-          } else if (href.includes("1B_VNAmS_5NawDiHcQus9MqH4Mu9RFziI") || text.includes("react developer")) {
-            currentHoverText = "HackerRank React: Validated my frontend skills in JavaScript, React, and CSS!";
-          } else if (href.includes("1-_KRuUd5orE4Qv5zhPW9IL7RuWSzPZpc") || text.includes("mongodb architecture")) {
-            currentHoverText = "GFG MongoDB: Learned database architecture, document modeling, sharding, and scaling!";
-          } else if (href.includes("1QmKNku0u8CmGdIGmbH7Q0vhv2pTB5VLo") || text.includes("dsa certification")) {
-            currentHoverText = "GFG DSA: Mastered 15+ core data structures and complex algorithms topics!";
-          } else if (href.includes("1MFq0v7G2bw7nRwYhCozQrYqAKbA-SPuG") || text.includes("node.js developer")) {
-            currentHoverText = "Udemy Node: Learned 10+ backend technologies including Node, Docker, ORMs, and Cloud Deployment!";
-          } else if (href.includes("1nIBOc97mW8YOuxfXODMgBjUZa39Q0mAF") || text.includes("sql (intermediate)")) {
-            currentHoverText = "HackerRank SQL: Confirmed my proficiency in relational queries and database commands!";
-          } else if (href.includes("1V93UXpsTA7oosK5Wnbgv_pMrIsqSfmnf") || text.includes("postgresql developer")) {
-            currentHoverText = "Simplilearn Postgres: Learned PostgreSQL database design, administration, and querying!";
-          } else if (href.includes("drive.google.com")) {
-            currentHoverText = "Check out my credential!";
-          } else if (text === "contact me" || href === "#contact") {
-            currentHoverText = "Let's chat!";
-          } else if (e.target.closest(".project-card-3d") || href.includes("netlify.app")) {
+          }  else if (e.target.closest(".project-card-3d") || href.includes("netlify.app")) {
             currentHoverText = "Checkout this project! 🡕";
           } else if (href.includes("instagram.com")) {
-            currentHoverText = "Instagram: @prsahu_21";
+            currentHoverText = "Instagram: @pratik_32a";
           } else if (href.includes("linkedin.com")) {
-            currentHoverText = "LinkedIn: Pranjal Sahu";
+            currentHoverText = "LinkedIn: Pratik Kumar";
           } else if (href.includes("github.com")) {
-            currentHoverText = "GitHub: @Pranjal-Sahu21";
+            currentHoverText = "GitHub: @pratik50034";
           } else if (href.includes("leetcode.com")) {
-            currentHoverText = "LeetCode: @Pranjal_1619";
+            currentHoverText = "LeetCode: @Pratik_dear";
           } else if (clickable.closest("#contact") && clickable.tagName.toLowerCase() === "button") {
             currentHoverText = "Send the message";
           } else if (href.startsWith("mailto:")) {
@@ -186,7 +170,7 @@ function InnerApp() {
             window._lastHoverTime = now;
             // Play hover sound only if avatar is gone or there is no active speech dialogue triggered on hover
             if (isLeavingOrDisappeared || !currentHoverText) {
-              playHoverSound();
+             return;
             }
           }
         }
@@ -250,7 +234,7 @@ function InnerApp() {
         "a, button, input, textarea, .cursor-pointer, [role='button'], .project-card-3d, .timeline-card, .journey-card, .cert-card, .about-card, .ascii-card"
       );
       if (clickableElement) {
-        playClickSound();
+       return;
       }
 
       if (isLeavingOrDisappeared) return;
@@ -438,11 +422,11 @@ function InnerApp() {
   useEffect(() => {
     setTimeout(() => {
       setLoading(false);
-    }, 7800);
+    }, 50);
 
     setTimeout(() => {
       setShowContent(true);
-    }, 8100);
+    }, 100);
   }, []);
   return (
     <>
@@ -459,6 +443,7 @@ function InnerApp() {
             <Skills />
             <Certifications />
             <Projects />
+            <Experience />
             <Activity />
             <Contact />
           </main>
@@ -478,7 +463,7 @@ function InnerApp() {
                 opacity: isTextHovered ? 0.35 : 0.15,
               }}
             >
-              Pranjal
+             Pratik
             </h1>
           </div>
         )}
@@ -489,7 +474,7 @@ function InnerApp() {
         )}
 
         {/* ChatBot (Fixed on screen, sits on top) */}
-        {showContent && <ChatBot />}
+        
 
         {/* Viewport Bottom Blur Mask (similar style as below section titles) */}
         {showContent && (

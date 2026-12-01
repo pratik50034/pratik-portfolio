@@ -1,57 +1,70 @@
-import { motion, useInView as realUseInView } from "framer-motion";
-const useInView = () => true;
+
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { useTheme } from "./context/ThemeContext";
 import StickyTitle from "./components/StickyTitle";
 
-import htmlLogo from "../assets/html-logo.png";
-import cssLogo from "../assets/css-logo.png";
-import tailwindLogo from "../assets/tailwindcss-logo.png";
-import vanillaLogo from "../assets/js-logo.png";
-import reactLogo from "../assets/react-logo.png";
-import javaLogo from "../assets/java-logo.png";
-import mySqlLogo from "../assets/mysql-logo.png";
-import drizzleLogo from "../assets/drizzle-logo.png";
-import nextLogo from "../assets/next-js.png";
-import mongoLogo from "../assets/mongodb-logo.png";
-import postmanLogo from "../assets/postman-logo.png";
-import typescriptLogo from "../assets/typescript-logo.webp";
-import clogo from "../assets/C.svg";
-
 export default function Skills() {
-  const { theme } = useTheme();
-
   const categories = [
     {
-      title: "Languages",
+      title: "Programming Languages",
       index: "01",
       tagline: "Syntax & Logic",
       gridClass: "md:col-span-5",
       skillsGridClass: "grid-cols-2",
       skills: [
-        { name: "JavaScript", img: vanillaLogo },
-        { name: "TypeScript", img: typescriptLogo },
-        { name: "Java", img: javaLogo },
-        { name: "C", img: clogo },
+        {
+          name: "C++",
+          img: "https://cdn.simpleicons.org/cplusplus/00599C",
+        },
+        {
+          name: "C",
+          img: "https://cdn.simpleicons.org/c/ A8B9CC".replace(" ", ""),
+        },
         {
           name: "Python",
-          img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+          img: "https://cdn.simpleicons.org/python/3776AB",
+        },
+        {
+          name: "JavaScript",
+          img: "https://cdn.simpleicons.org/javascript/F7DF1E",
+        },
+        {
+          name: "SQL",
+          img: "https://cdn.simpleicons.org/mysql/4479A1",
         },
       ],
     },
     {
-      title: "Frontend & Design",
+      title: "Frontend Development",
       index: "02",
       tagline: "Interfaces & UX",
       gridClass: "md:col-span-7",
       skillsGridClass: "grid-cols-2 sm:grid-cols-3",
       skills: [
-        { name: "HTML", img: htmlLogo },
-        { name: "CSS", img: cssLogo },
-        { name: "Tailwind CSS", img: tailwindLogo },
-        { name: "React.js", img: reactLogo },
-        { name: "Next.js", img: nextLogo },
-        { name: "Redux", img: "https://cdn.simpleicons.org/redux/764abc" },
+        {
+          name: "HTML5",
+          img: "https://cdn.simpleicons.org/html5/E34F26",
+        },
+        {
+          name: "CSS3",
+          img: "https://cdn.simpleicons.org/css/1572B6",
+        },
+        {
+          name: "JavaScript",
+          img: "https://cdn.simpleicons.org/javascript/F7DF1E",
+        },
+        {
+          name: "React.js",
+          img: "https://cdn.simpleicons.org/react/61DAFB",
+        },
+        {
+          name: "Tailwind CSS",
+          img: "https://cdn.simpleicons.org/tailwindcss/06B6D4",
+        },
+        {
+          name: "Redux Toolkit",
+          img: "https://cdn.simpleicons.org/redux/764ABC",
+        },
       ],
     },
     {
@@ -63,88 +76,80 @@ export default function Skills() {
       skills: [
         {
           name: "Node.js",
-          img: `https://cdn.simpleicons.org/nodedotjs/${theme === "dark" ? "ffffff" : "000000"}`,
+          img: "https://cdn.simpleicons.org/nodedotjs/339933",
         },
         {
           name: "Express.js",
-          img: `https://cdn.simpleicons.org/express/${theme === "dark" ? "ffffff" : "000000"}`,
+          img: "https://cdn.simpleicons.org/express/ffffff",
         },
         {
-          name: "PostgreSQL",
-          img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg",
+          name: "MongoDB",
+          img: "https://cdn.simpleicons.org/mongodb/47A248",
         },
-        { name: "MySQL", img: mySqlLogo },
-        { name: "MongoDB", img: mongoLogo },
+        {
+          name: "MySQL",
+          img: "https://cdn.simpleicons.org/mysql/4479A1",
+        },
+        {
+          name: "REST APIs",
+          img: "https://cdn.simpleicons.org/postman/FF6C37",
+        },
       ],
     },
     {
-      title: "Tools & DevOps",
+      title: "Tools & Technologies",
       index: "04",
       tagline: "Workflows & Infrastructure",
       gridClass: "md:col-span-5",
       skillsGridClass: "grid-cols-2",
       skills: [
-        { name: "Git", img: "https://cdn.simpleicons.org/git/f05032" },
-        { name: "Docker", img: "https://cdn.simpleicons.org/docker/2496ed" },
         {
-          name: "Prisma",
-          img: `https://cdn.simpleicons.org/prisma/${theme === "dark" ? "ffffff" : "000000"}`,
+          name: "Git",
+          img: "https://cdn.simpleicons.org/git/F05032",
         },
-        { name: "Drizzle", img: drizzleLogo },
-        { name: "Postman", img: postmanLogo },
+        {
+          name: "GitHub",
+          img: "https://cdn.simpleicons.org/github/181717",
+        },
+        {
+          name: "Postman",
+          img: "https://cdn.simpleicons.org/postman/FF6C37",
+        },
+       
+        {
+          name: "AI / ML",
+          img: "https://cdn.simpleicons.org/tensorflow/FF6F00",
+        },
       ],
     },
   ];
 
   const getSkillHoverText = (name) => {
-    switch (name) {
-      case "React.js":
-        return "React.js: writing HTML inside JS because why not?";
-      case "Redux":
-        return "Redux: because passing props down three levels is too much work.";
-      case "JavaScript":
-        return "JavaScript: where 1 + '1' is '11' and [] + [] is ''.";
-      case "TypeScript":
-        return "TypeScript: helping me find bugs before production does.";
-      case "Java":
-        return "Java: public static void main(String[] args)... typing this is a workout.";
-      case "C":
-        return "C: pointers still give me nightmares sometimes.";
-      case "Python":
-        return "Python: import antigravity; (Go ahead, try it in your Python shell!)";
-      case "HTML":
-        return "HTML: yes, it is a programming language (please don't fight me).";
-      case "CSS":
-        return "CSS: centering a div is my core superpower.";
-      case "Tailwind CSS":
-        return "Tailwind CSS: because writing index.css files is so last year.";
-      case "Next.js":
-        return "Next.js: SSR, SSG, ISR... so many letters, but it's great.";
-      case "Node.js":
-        return "Node.js: running JavaScript outside the browser since 2009.";
-      case "Express.js":
-        return "Express.js: making server routing look simple.";
-      case "PostgreSQL":
-        return "PostgreSQL: the database that never breaks under pressure.";
-      case "MySQL":
-        return "MySQL: the classic database that just gets the job done.";
-      case "MongoDB":
-        return "MongoDB: storing JSON files directly because schemas are overrated.";
-      case "Git":
-        return "Git: commit -m 'fixed bugs' is my life story.";
-      case "Docker":
-        return "Docker: 'But it worked on my machine!' 'Then we'll ship your machine!'";
-      case "Prisma":
-        return "Prisma: making database queries look like clean TypeScript.";
-      case "Drizzle":
-        return "Drizzle: type-safe SQL queries without the heavy overhead.";
-      case "Postman":
-        return "Postman: where I spend hours waiting for a 200 OK.";
-      default:
-        return `I have coding experience with ${name}!`;
-    }
-  };
+    const descriptions = {
+      "C++": "C++: developing problem-solving skills through DSA and competitive programming.",
+      "C": "C: understanding programming fundamentals and memory concepts.",
+      "Python": "Python: exploring programming, automation and data-driven applications.",
+      "JavaScript": "JavaScript: building interactive and dynamic web applications.",
+      "SQL": "SQL: querying and managing structured relational data.",
+      "HTML5": "HTML: structuring modern web experiences.",
+      "CSS3": "CSS: designing responsive and engaging interfaces.",
+      "React.js": "React: building reusable component-based user interfaces.",
+      "Tailwind CSS": "Tailwind CSS: creating responsive designs with utility-first styling.",
+      "Redux Toolkit": "Redux Toolkit: managing application state efficiently.",
+      "Node.js": "Node.js: running JavaScript on the server side.",
+      "Express.js": "Express: creating backend routes and REST APIs.",
+      "MongoDB": "MongoDB: working with flexible document-based databases.",
+      "MySQL": "MySQL: managing relational databases and structured information.",
+      "REST APIs": "REST APIs: connecting frontend applications with backend services.",
+      "Git": "Git: version control and collaborative development.",
+      "GitHub": "GitHub: managing repositories and collaborating on projects.",
+      "Postman": "Postman: testing and debugging APIs.",
+      "VS Code": "VS Code: my development environment.",
+      "AI / ML": "AI/ML: exploring intelligent systems and machine learning."
+    };
 
+    return descriptions[name] || `Exploring ${name}.`;
+  };
 
   return (
     <section
@@ -160,69 +165,85 @@ export default function Skills() {
       </StickyTitle>
 
       <div className="w-full max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 text-left px-4 mt-16">
-        {categories.map((category, idx) => {
-          const categoryRef = useRef(null);
-          const isCategoryInView = useInView(categoryRef, {
-            once: true,
-            amount: 0.15,
-          });
-
-          return (
-            <motion.div
-              ref={categoryRef}
-              key={category.title}
-              initial={{ opacity: 0, y: 40 }}
-              animate={
-                isCategoryInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }
-              }
-              transition={{
-                type: "spring",
-                stiffness: 50,
-                damping: 20,
-                delay: idx * 0.1,
-              }}
-              className={`flex flex-col bg-input-bg/50 border border-primary/10 rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-md transition-all duration-500 hover:border-primary/20 relative overflow-hidden group/card ${category.gridClass}`}
-            >
-              {/* Category Header */}
-              <div className="flex flex-col gap-1 border-b border-primary/10 pb-4 mb-6">
-                <div className="flex gap-3 items-center">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/40 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                  </span>
-                  <h3 className="text-primary font-syne font-bold text-xl md:text-2xl mt-1 tracking-tight">
-                    {category.title}
-                  </h3>
-                </div>
-              </div>
-
-              {/* Skills Grid */}
-              <div
-                className={`grid gap-3.5 w-full ${category.skillsGridClass}`}
-              >
-                {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group/skill flex items-center gap-3 bg-bg/50 dark:bg-input-bg/40 border border-primary/10 dark:border-primary/5 rounded-xl px-4 py-2.5 sm:py-3 shadow-xs select-none w-full"
-                    data-hover-text={getSkillHoverText(skill.name)}
-                  >
-                    <div className="w-5 h-5 flex items-center justify-center relative flex-shrink-0">
-                      <img
-                        src={skill.img}
-                        alt={skill.name}
-                        className="w-5 h-5 object-contain transition-all duration-300 !filter-none"
-                      />
-                    </div>
-                    <span className="text-primary font-space font-medium text-sm truncate">
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          );
-        })}
+        {categories.map((category, idx) => (
+          <SkillCategory
+            key={category.title}
+            category={category}
+            idx={idx}
+            getSkillHoverText={getSkillHoverText}
+          />
+        ))}
       </div>
     </section>
   );
 }
+
+function SkillCategory({ category, idx, getSkillHoverText }) {
+  const categoryRef = useRef(null);
+
+  const isCategoryInView = useInView(categoryRef, {
+    once: true,
+    amount: 0.15,
+  });
+
+  return (
+    <motion.div
+      ref={categoryRef}
+      initial={{ opacity: 0, y: 40 }}
+      animate={
+        isCategoryInView
+          ? { opacity: 1, y: 0 }
+          : { opacity: 0, y: 40 }
+      }
+      transition={{
+        type: "spring",
+        stiffness: 50,
+        damping: 20,
+        delay: idx * 0.1,
+      }}
+      className={`flex flex-col bg-input-bg/50 border border-primary/10 rounded-2xl p-6 md:p-8 backdrop-blur-md shadow-md transition-all duration-500 hover:border-primary/20 relative overflow-hidden group/card ${category.gridClass}`}
+    >
+      {/* Category Header */}
+      <div className="flex flex-col gap-1 border-b border-primary/10 pb-4 mb-6">
+        <div className="flex gap-3 items-center">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/40 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+          </span>
+
+          <h3 className="text-primary font-syne font-bold text-xl md:text-2xl mt-1 tracking-tight">
+            {category.title}
+          </h3>
+        </div>
+      </div>
+
+      {/* Skills Grid */}
+      <div className={`grid gap-3.5 w-full ${category.skillsGridClass}`}>
+        {category.skills.map((skill) => (
+          <div
+            key={skill.name}
+            className="group/skill flex items-center gap-3 bg-bg/50 dark:bg-input-bg/40 border border-primary/10 dark:border-primary/5 rounded-xl px-4 py-2.5 sm:py-3 shadow-xs select-none w-full"
+            data-hover-text={getSkillHoverText(skill.name)}
+          >
+            <div className="w-5 h-5 flex items-center justify-center relative flex-shrink-0">
+              <img
+                src={skill.img}
+                alt={skill.name}
+                className="w-5 h-5 object-contain transition-all duration-300 !filter-none"
+                loading="lazy"
+              />
+            </div>
+
+            <span className="text-primary font-space font-medium text-sm truncate">
+              {skill.name}
+            </span>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+
+
+

@@ -1,100 +1,222 @@
-import { motion, useInView as realUseInView } from "framer-motion";
-const useInView = () => true;
+
+import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import StickyTitle from "./components/StickyTitle";
+
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCards, EffectCoverflow, Pagination } from "swiper/modules";
+import {
+  EffectCards,
+  EffectCoverflow,
+  Pagination,
+  Navigation,
+} from "swiper/modules";
+
 import "swiper/css";
 import "swiper/css/effect-cards";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
-import voltMart from "../assets/voltmart.png";
-import cheeType from "../assets/cheetype.png";
-import tasteGpt from "../assets/tastegpt.png";
-import crexo from "../assets/crexo-image.png";
-import dummistore from "../assets/dummistore-image.png";
-import genixor from "../assets/genixor-image.png";
-import devevent from "../assets/DevEvent.png";
-import snip from "../assets/snip.png";
-import zynero from "../assets/zynero-image.png";
+import "swiper/css/navigation";
+
+// Project screenshots
+import campusImage from "../assets/campus-connect.png";
+import revenueImage from "../assets/revenue-dashboard.png";
+import disasterImage from "../assets/disaster-portal.png";
+import amazonImage from "../assets/amazon-clone.png";
+import civilImage from "../assets/civil-department.png";
+
+const GITHUB_USERNAME = "pratik50034";
+
+// Custom project information and images
+const PROJECT_DETAILS = {
+  "campus-connect": {
+    title: "Campus Connect",
+    category: "MERN Stack",
+    image: campusImage,
+    desc: "A full-stack campus social networking platform that enables students to connect, interact, share updates and build a collaborative college community.",
+  },
+
+  "revenue-analytics-dashboard": {
+    title: "Revenue Analytics Dashboard",
+    category: "Web Development",
+    image: revenueImage,
+    desc: "An interactive analytics dashboard designed to visualize revenue data, track business performance and present meaningful insights through data-driven interfaces.",
+  },
+
+  "Disaster-Management-Portal": {
+    title: "Disaster Management Portal",
+    category: "MERN Stack",
+    image: disasterImage,
+    desc: "A disaster management platform developed during UPES CSA Hackathon 4.0, working with cyclone and other disaster-related datasets to support information management and verification.",
+  },
+
+  "Amazon-clone": {
+    title: "Amazon Clone",
+    category: "Frontend Development",
+    image: amazonImage,
+    desc: "An e-commerce website clone created to practise frontend development and responsive web design.",
+  },
+
+  "CIvil-dept-clone-website": {
+    title: "Civil Department Website",
+    category: "Web Development",
+    image: civilImage,
+    desc: "A website clone focused on presenting Civil Engineering department information through a structured web interface.",
+  },
+
+  // "Project-": {
+  //   title: "Project",
+  //   category: "Web Development",
+  //   desc: "An additional development project. Explore the GitHub repository to see its implementation.",
+  // },
+};
+
+const formatRepoName = (name) =>
+  name
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+
+function ProjectVisual({ project, mobile = false }) {
+  return (
+    <div
+      className={`overflow-hidden rounded-xl w-full ${
+        mobile ? "h-44" : "h-48"
+      } shrink-0 relative bg-bg border border-primary/10 flex items-center justify-center`}
+    >
+      {project.image ? (
+        <img
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          loading="lazy"
+          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/proj:scale-105"
+        />
+      ) : (
+        <div className="text-center p-5">
+          <span className="text-5xl font-caitog text-[#898989]">
+            {project.title
+              .split(" ")
+              .map((word) => word[0])
+              .join("")
+              .slice(0, 3)}
+          </span>
+
+          <p className="mt-4 text-xs uppercase tracking-widest text-muted-text">
+            {project.category}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Projects() {
   const containerRef = useRef(null);
+
   const isContainerInView = useInView(containerRef, {
     once: true,
-    amount: 0.15,
+    amount: 0.1,
   });
-  const projects = [
-    {
-      title: "Zynero",
-      img: zynero,
-      link: "https://zynero-delta.vercel.app",
-      desc: "A real-time project management platform for organizing workspaces, tracking timelines, managing tasks, collaborating in threads, and analyzing team workloads.",
-    },
-    {
-      title: "Genixor",
-      img: genixor,
-      link: "https://genixor.netlify.app",
-      desc: "AI-powered website generator that creates custom sites using OpenAI's Step 3.5 model for prompt enhancing and website generation.",
-    },
-    {
-      title: "DevEvent",
-      img: devevent,
-      link: "https://dev-events-bay.vercel.app",
-      desc: "A Next.js web app for booking spots (using your email) at registered developer events or creating new events.",
-    },
-    {
-      title: "Crexo",
-      img: crexo,
-      link: "https://crexo.netlify.app",
-      desc: "AI image generation platform powered by Clipdrop AI, with integrated Razorpay payments for credit-based generation.",
-    },
-    {
-      title: "Snip",
-      img: snip,
-      link: "https://snip-xi.vercel.app",
-      desc: "A modern URL shortener with Next.js, PostgreSQL, and Drizzle ORM featuring custom aliases, fast redirects, and sleek dashboards.",
-    },
 
-    {
-      title: "DummiStore",
-      img: dummistore,
-      link: "https://dummistore.netlify.app",
-      desc: "Free product API with endpoints for all products, categories, and single items. No authentication needed.",
-    },
-    {
-      title: "Voltmart",
-      img: voltMart,
-      link: "https://voltmart.netlify.app",
-      desc: "A quick-commerce web app (using DummiStore API) with persistent cart/orders/address storage.",
-    },
-    {
-      title: "CheeType",
-      img: cheeType,
-      link: "https://cheetype.netlify.app",
-      desc: "An interactive typing test that tracks speed and accuracy in real-time, with customisable test lengths.",
-    },
-    {
-      title: "TasteGPT",
-      img: tasteGpt,
-      link: "https://tastegpt.netlify.app",
-      desc: "Recommends a single recipe based on user-provided ingredients with dark/light mode integration.",
-    },
-  ];
-
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [isMobile, setIsMobile] = useState(false);
 
+  // Fetch public GitHub repositories
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    let cancelled = false;
+
+    const fetchProjects = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&type=owner`,
+          {
+            headers: {
+              Accept: "application/vnd.github+json",
+            },
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 403
+              ? "GitHub API rate limit reached. Please try again later."
+              : `Unable to fetch GitHub repositories (${response.status}).`
+          );
+        }
+
+        const repositories = await response.json();
+
+       // Exclude forked repositories and the unwanted generic Project repository
+const ownRepositories = repositories.filter(
+  (repo) =>
+    !repo.fork &&
+    repo.name.toLowerCase() !== "project-" &&
+    repo.name.toLowerCase() !== "project"
+);
+
+        const formattedProjects = ownRepositories.map((repo) => {
+          const customDetails = PROJECT_DETAILS[repo.name] || {};
+
+          return {
+            id: repo.id,
+            title: customDetails.title || formatRepoName(repo.name),
+            category:
+              customDetails.category ||
+              repo.language ||
+              "Software Development",
+            image: customDetails.image || null,
+            desc:
+              customDetails.desc ||
+              repo.description ||
+              "Explore this project and its implementation on GitHub.",
+            link: repo.html_url,
+            stars: repo.stargazers_count,
+          };
+        });
+
+        if (!cancelled) {
+          setProjects(formattedProjects);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchProjects();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Detect mobile screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
     checkMobile();
+
     window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+    };
   }, []);
 
   return (
     <section
       id="projects"
-      className="flex flex-col justify-center items-center py-30 px-5 relative text-center"
+      className="flex flex-col justify-center items-center py-30 px-5 relative text-center bg-bg"
     >
       <StickyTitle className="text-muted-text font-bebas tracking-tighter mb-14 text-[clamp(3.8rem,9.5vw,7.5rem)] leading-none uppercase">
         Featured Projects
@@ -102,63 +224,117 @@ export default function Projects() {
 
       <motion.div
         ref={containerRef}
-        className="w-full mt-12 relative overflow-visible md:overflow-hidden before:hidden md:before:block before:content-[''] before:absolute before:top-0 before:left-0 before:w-[10%] before:h-full before:z-2 before:pointer-events-none before:bg-linear-to-r before:from-bg before:to-transparent after:hidden md:after:block after:content-[''] after:absolute after:top-0 after:right-0 after:w-[10%] after:h-full after:z-2 after:pointer-events-none after:bg-linear-to-l after:from-bg after:to-transparent"
+        className="w-full mt-12 relative overflow-visible"
         initial={{ opacity: 0, y: 50 }}
         animate={
-          isContainerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }
+          isContainerInView
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: 50 }
         }
-        transition={{ type: "spring", stiffness: 50, damping: 20, delay: 0.15 }}
+        transition={{
+          type: "spring",
+          stiffness: 50,
+          damping: 20,
+          delay: 0.15,
+        }}
       >
-        {/* DESKTOP SWIPER COVERFLOW CAROUSEL */}
-        {!isMobile && (
-          <div className="w-full max-w-5xl mx-auto px-5 opacity-100 transform-none h-auto overflow-visible">
+        {/* Loading */}
+        {loading && (
+          <div className="py-20 text-muted-text font-space">
+            Loading your GitHub projects...
+          </div>
+        )}
+
+        {/* Error */}
+        {!loading && error && (
+          <div className="py-16 flex flex-col items-center gap-4">
+            <p className="text-muted-text font-space">{error}</p>
+
+            <a
+              href={`https://github.com/${GITHUB_USERNAME}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline font-space"
+            >
+              Visit GitHub Profile ↗
+            </a>
+          </div>
+        )}
+
+        {/* Empty state */}
+        {!loading && !error && projects.length === 0 && (
+          <p className="py-16 text-muted-text font-space">
+            No public repositories found.
+          </p>
+        )}
+
+        {/* Desktop coverflow */}
+        {!loading && !error && projects.length > 0 && !isMobile && (
+          <div className="w-full max-w-6xl mx-auto px-5 overflow-visible">
             <Swiper
+              key="desktop-projects"
               effect="coverflow"
               grabCursor={true}
-              slidesPerView="auto"
               centeredSlides={true}
-              loop={true}
-              coverflowEffect={{
-                rotate: 40,
-                stretch: 0,
-                depth: 100,
-                modifier: 1,
-                slideShadows: false,
-              }}
+              slidesPerView="auto"
+              loop={projects.length > 2}
+              watchSlidesProgress={true}
+              navigation={true}
               pagination={{
                 clickable: true,
+                dynamicBullets: true,
               }}
-              className="Carousal_003"
-              modules={[EffectCoverflow, Pagination]}
+              coverflowEffect={{
+                rotate: 30,
+                stretch: 0,
+                depth: 120,
+                modifier: 1.2,
+                slideShadows: false,
+              }}
+              modules={[
+                EffectCoverflow,
+                Pagination,
+                Navigation,
+              ]}
+              className="Carousal_003 !py-8"
+              style={{
+                "--swiper-navigation-color": "var(--text-primary)",
+                "--swiper-pagination-color": "var(--text-primary)",
+              }}
             >
-              {projects.map((p, i) => (
+              {projects.map((project) => (
                 <SwiperSlide
-                  key={i}
-                  className="flex justify-center rounded-2xl overflow-hidden"
+                  key={project.id}
+                  className="!w-[300px] sm:!w-[340px] md:!w-[370px] !h-auto flex justify-center rounded-2xl"
                 >
                   {({ isActive }) => (
                     <a
-                      href={p.link}
+                      href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group/proj block w-full h-full bg-input-bg/50 backdrop-blur-md border border-primary/10 rounded-2xl p-4 text-center text-light-text no-underline transition-transform hover:scale-[1.02] duration-300 ${
-                        isActive ? "shadow-md" : "shadow-none"
+                      className={`group/proj flex flex-col w-full h-full min-h-[390px] bg-input-bg/60 backdrop-blur-md border border-primary/10 rounded-2xl p-4 text-center no-underline transition-transform duration-300 hover:scale-[1.02] ${
+                        isActive ? "shadow-lg" : "shadow-sm"
                       }`}
                     >
-                      <div className="overflow-hidden rounded-xl w-full h-48 relative">
-                        <img
-                          src={p.img}
-                          alt={`Screenshot of ${p.title} — ${p.desc}`}
-                          className="w-full h-full object-cover transition-all duration-500 ease-out group-hover/proj:scale-105 group-hover/proj:brightness-100 grayscale-0! brightness-100"
-                          loading="lazy"
-                        />
-                      </div>
+                      <ProjectVisual project={project} />
+
                       <h2 className="mt-5 text-xl font-syne font-bold shimmer-text">
-                        {p.title}
+                        {project.title}
                       </h2>
+
                       <p className="mt-3 text-sm leading-relaxed text-muted-text line-clamp-3">
-                        {p.desc}
+                        {project.desc}
                       </p>
+
+                      <div className="mt-auto pt-5 flex justify-between items-center">
+                        <span className="text-xs text-muted-text">
+                          {project.stars} ★
+                        </span>
+
+                        <span className="text-xs text-primary">
+                          View on GitHub ↗
+                        </span>
+                      </div>
                     </a>
                   )}
                 </SwiperSlide>
@@ -167,51 +343,70 @@ export default function Projects() {
           </div>
         )}
 
-        {/* MOBILE SWIPER CARDS CAROUSEL */}
-        {isMobile && (
-          <div className="block opacity-100 transform-none h-auto overflow-visible w-full max-w-lg px-5 mx-auto">
+        {/* Mobile cards */}
+        {!loading && !error && projects.length > 0 && isMobile && (
+          <div className="block w-full max-w-md px-5 mx-auto">
             <Swiper
+              key="mobile-projects"
               effect="cards"
               grabCursor={true}
-              loop={true}
+              loop={projects.length > 2}
               pagination={{
                 clickable: true,
               }}
-              className="Carousal_002"
               modules={[EffectCards, Pagination]}
+              className="Carousal_002 !py-6"
+              style={{
+                "--swiper-pagination-color": "var(--text-primary)",
+              }}
             >
-              {projects.map((p, i) => (
+              {projects.map((project) => (
                 <SwiperSlide
-                  key={i}
-                  className="flex justify-center rounded-2xl overflow-hidden"
+                  key={project.id}
+                  className="!h-auto flex justify-center rounded-2xl"
                 >
-                  {({ isActive }) => (
-                    <a
-                      href={p.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/proj block w-full h-full bg-input-bg border border-primary/10 rounded-2xl p-3.5 sm:p-5 transition-all duration-300 no-underline shadow-md project-card-3d"
-                    >
-                      <div className="overflow-hidden rounded-xl w-full h-44 relative">
-                        <img
-                          src={p.img}
-                          alt={`Screenshot of ${p.title} — ${p.desc}`}
-                          className="w-full h-full object-cover transition-all duration-500 ease-out group-hover/proj:scale-105 group-hover/proj:brightness-100 grayscale-0! brightness-100"
-                          loading="lazy"
-                        />
-                      </div>
-                      <h2 className="mt-4.5 text-[1.15rem] font-syne font-bold shimmer-text text-left leading-snug">
-                        {p.title}
-                      </h2>
-                      <p className="mt-2 text-[0.82rem] leading-relaxed text-muted-text line-clamp-3 text-left">
-                        {p.desc}
-                      </p>
-                    </a>
-                  )}
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/proj flex flex-col w-full min-h-[370px] bg-input-bg border border-primary/10 rounded-2xl p-4 transition-all duration-300 no-underline shadow-md project-card-3d"
+                  >
+                    <ProjectVisual project={project} mobile={true} />
+
+                    <h2 className="mt-5 text-lg font-syne font-bold shimmer-text text-left">
+                      {project.title}
+                    </h2>
+
+                    <p className="mt-3 text-sm leading-relaxed text-muted-text line-clamp-3 text-left">
+                      {project.desc}
+                    </p>
+
+                    <div className="mt-auto pt-5 flex justify-between items-center">
+                      <span className="text-xs text-muted-text">
+                        {project.stars} ★
+                      </span>
+
+                      <span className="text-xs text-primary">
+                        View on GitHub ↗
+                      </span>
+                    </div>
+                  </a>
                 </SwiperSlide>
               ))}
             </Swiper>
           </div>
+        )}
+
+        {/* All repositories link */}
+        {!loading && !error && projects.length > 0 && (
+          <a
+            href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-12 text-sm font-space text-primary border-b border-primary/40 pb-1 hover:border-primary transition-all"
+          >
+            Explore All Repositories on GitHub ↗
+          </a>
         )}
       </motion.div>
     </section>
