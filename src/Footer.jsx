@@ -1,7 +1,6 @@
 import React from "react";
 import { Mail, Phone, MapPin, Instagram, Linkedin, Github, ArrowUp } from "lucide-react";
 import { scrollToSection } from "./utils/scrollToSection";
-import logo from "../assets/apple-touch-icon.png";
 import { RESUME_LINK } from "./utils";
 
 export default function Footer() {

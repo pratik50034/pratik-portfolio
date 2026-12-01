@@ -5,7 +5,7 @@ import StickyTitle from "./components/StickyTitle";
 import { ActivityCalendar } from "react-activity-calendar";
 import { useTheme } from "./context/ThemeContext";
 import { useStats } from "./context/StatsContext";
-import { playHoverSound } from "./utils/audio";
+
 
 import { 
   Chart as ChartJS, 
@@ -156,7 +156,7 @@ export default function Activity() {
         const uniqueKey = `lc-pie-${activeEl.datasetIndex}-${activeEl.index}`;
         if (window._lastChartHoverKey !== uniqueKey) {
           window._lastChartHoverKey = uniqueKey;
-          playHoverSound();
+          return;
         }
       } else {
         window._lastChartHoverKey = null;
@@ -286,7 +286,7 @@ export default function Activity() {
         const uniqueKey = `gh-pie-${activeEl.datasetIndex}-${activeEl.index}`;
         if (window._lastChartHoverKey !== uniqueKey) {
           window._lastChartHoverKey = uniqueKey;
-          playHoverSound();
+          return;
         }
       } else {
         window._lastChartHoverKey = null;

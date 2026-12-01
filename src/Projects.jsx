@@ -26,7 +26,9 @@ import civilImage from "../assets/civil-department.png";
 
 const GITHUB_USERNAME = "pratik50034";
 
-// Custom project information and images
+// ONLY projects listed here will appear in your portfolio.
+// Adding a GitHub repository will NOT automatically add a project.
+
 const PROJECT_DETAILS = {
   "campus-connect": {
     title: "Campus Connect",
@@ -62,18 +64,19 @@ const PROJECT_DETAILS = {
     image: civilImage,
     desc: "A website clone focused on presenting Civil Engineering department information through a structured web interface.",
   },
-
-  // "Project-": {
-  //   title: "Project",
-  //   category: "Web Development",
-  //   desc: "An additional development project. Explore the GitHub repository to see its implementation.",
-  // },
 };
 
-const formatRepoName = (name) =>
-  name
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+// Convert manually selected projects into the format used by Swiper.
+const projects = Object.entries(PROJECT_DETAILS).map(
+  ([repoName, details]) => ({
+    id: repoName,
+    title: details.title,
+    category: details.category,
+    image: details.image,
+    desc: details.desc,
+    link: `https://github.com/${GITHUB_USERNAME}/${repoName}`,
+  })
+);
 
 function ProjectVisual({ project, mobile = false }) {
   return (
@@ -116,87 +119,7 @@ export default function Projects() {
     amount: 0.1,
   });
 
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [isMobile, setIsMobile] = useState(false);
-
-  // Fetch public GitHub repositories
-  useEffect(() => {
-    let cancelled = false;
-
-    const fetchProjects = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await fetch(
-          `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&type=owner`,
-          {
-            headers: {
-              Accept: "application/vnd.github+json",
-            },
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error(
-            response.status === 403
-              ? "GitHub API rate limit reached. Please try again later."
-              : `Unable to fetch GitHub repositories (${response.status}).`
-          );
-        }
-
-        const repositories = await response.json();
-
-       // Exclude forked repositories and the unwanted generic Project repository
-const ownRepositories = repositories.filter(
-  (repo) =>
-    !repo.fork &&
-    repo.name.toLowerCase() !== "project-" &&
-    repo.name.toLowerCase() !== "project"
-);
-
-        const formattedProjects = ownRepositories.map((repo) => {
-          const customDetails = PROJECT_DETAILS[repo.name] || {};
-
-          return {
-            id: repo.id,
-            title: customDetails.title || formatRepoName(repo.name),
-            category:
-              customDetails.category ||
-              repo.language ||
-              "Software Development",
-            image: customDetails.image || null,
-            desc:
-              customDetails.desc ||
-              repo.description ||
-              "Explore this project and its implementation on GitHub.",
-            link: repo.html_url,
-            stars: repo.stargazers_count,
-          };
-        });
-
-        if (!cancelled) {
-          setProjects(formattedProjects);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err.message);
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
-    };
-
-    fetchProjects();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   // Detect mobile screen size
   useEffect(() => {
@@ -238,38 +161,8 @@ const ownRepositories = repositories.filter(
           delay: 0.15,
         }}
       >
-        {/* Loading */}
-        {loading && (
-          <div className="py-20 text-muted-text font-space">
-            Loading your GitHub projects...
-          </div>
-        )}
-
-        {/* Error */}
-        {!loading && error && (
-          <div className="py-16 flex flex-col items-center gap-4">
-            <p className="text-muted-text font-space">{error}</p>
-
-            <a
-              href={`https://github.com/${GITHUB_USERNAME}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary underline font-space"
-            >
-              Visit GitHub Profile ↗
-            </a>
-          </div>
-        )}
-
-        {/* Empty state */}
-        {!loading && !error && projects.length === 0 && (
-          <p className="py-16 text-muted-text font-space">
-            No public repositories found.
-          </p>
-        )}
-
         {/* Desktop coverflow */}
-        {!loading && !error && projects.length > 0 && !isMobile && (
+        {!isMobile && (
           <div className="w-full max-w-6xl mx-auto px-5 overflow-visible">
             <Swiper
               key="desktop-projects"
@@ -328,7 +221,7 @@ const ownRepositories = repositories.filter(
 
                       <div className="mt-auto pt-5 flex justify-between items-center">
                         <span className="text-xs text-muted-text">
-                          {project.stars} ★
+                          {project.category}
                         </span>
 
                         <span className="text-xs text-primary">
@@ -344,7 +237,7 @@ const ownRepositories = repositories.filter(
         )}
 
         {/* Mobile cards */}
-        {!loading && !error && projects.length > 0 && isMobile && (
+        {isMobile && (
           <div className="block w-full max-w-md px-5 mx-auto">
             <Swiper
               key="mobile-projects"
@@ -383,7 +276,7 @@ const ownRepositories = repositories.filter(
 
                     <div className="mt-auto pt-5 flex justify-between items-center">
                       <span className="text-xs text-muted-text">
-                        {project.stars} ★
+                        {project.category}
                       </span>
 
                       <span className="text-xs text-primary">
@@ -398,16 +291,14 @@ const ownRepositories = repositories.filter(
         )}
 
         {/* All repositories link */}
-        {!loading && !error && projects.length > 0 && (
-          <a
-            href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-12 text-sm font-space text-primary border-b border-primary/40 pb-1 hover:border-primary transition-all"
-          >
-            Explore All Repositories on GitHub ↗
-          </a>
-        )}
+        <a
+          href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block mt-12 text-sm font-space text-primary border-b border-primary/40 pb-1 hover:border-primary transition-all"
+        >
+          Explore All Repositories on GitHub ↗
+        </a>
       </motion.div>
     </section>
   );
