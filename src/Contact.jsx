@@ -50,10 +50,10 @@ export default function Contact() {
     }
   };
 
-  const socialLinks = [
-    { href: "https://www.instagram.com/prsahu_21/", icon: Instagram },
-    { href: "https://www.linkedin.com/in/pranjal-sahu-/", icon: Linkedin },
-    { href: "https://github.com/Pranjal-Sahu21", icon: Github },
+ const socialLinks = [
+    { href: "https://www.instagram.com/pratik_32a/", icon: Instagram },
+    { href: " www.linkedin.com/in/pratik-kumar-4718b731a", icon: Linkedin },
+    { href: "https://github.com/Pratik50034", icon: Github },
   ];
 
   return (
@@ -184,7 +184,7 @@ export default function Contact() {
             {/* Contact Info Items */}
             <div className="hidden lg:flex flex-col gap-4">
               <a 
-                href="mailto:sahupranjal1619@gmail.com" 
+                href="mailto:pratikkumar13122005@gmail.com" 
                 className="bg-primary/[0.03] dark:bg-primary/[0.05] border border-primary/10 border-l-4 border-l-primary/30 rounded-xl p-4 flex items-center gap-4 hover:border-primary/20 hover:border-l-primary hover:bg-primary/[0.06] dark:hover:bg-primary/[0.08] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-300 group no-underline"
               >
                 <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary/5 border border-primary/10 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 shrink-0">
@@ -192,12 +192,12 @@ export default function Contact() {
                 </div>
                 <div className="text-left">
                   <p className="font-syne text-[0.65rem] text-muted-text uppercase tracking-widest leading-none mb-1">Email</p>
-                  <p className="font-space text-primary text-sm sm:text-base leading-none mt-2">sahupranjal1619@gmail.com</p>
+                  <p className="font-space text-primary text-sm sm:text-base leading-none mt-2">pratikkumar13122005@gmail.com</p>
                 </div>
               </a>
 
               <a 
-                href="tel:+918895596189" 
+                href="tel:+91 9142148698" 
                 className="bg-primary/[0.03] dark:bg-primary/[0.05] border border-primary/10 border-l-4 border-l-primary/30 rounded-xl p-4 flex items-center gap-4 hover:border-primary/20 hover:border-l-primary hover:bg-primary/[0.06] dark:hover:bg-primary/[0.08] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-300 group no-underline"
               >
                 <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary/5 border border-primary/10 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary/10 shrink-0">
@@ -205,12 +205,12 @@ export default function Contact() {
                 </div>
                 <div className="text-left">
                   <p className="font-syne text-[0.65rem] text-muted-text uppercase tracking-widest leading-none mb-1">Phone</p>
-                  <p className="font-space text-primary text-sm sm:text-base leading-none mt-2">+91 88955 96189</p>
+                  <p className="font-space text-primary text-sm sm:text-base leading-none mt-2">+91 9142148698</p>
                 </div>
               </a>
 
               <a 
-                href="https://maps.google.com/?q=Rourkela,+Odisha,+India" 
+                href="https://www.google.com/maps/place/Indian+Institute+of+Technology,+Patna/@25.5352017,84.8484993,3333m/data=!3m1!1e3!4m6!3m5!1s0x39ed577f6954a4ab:0x6ce8f1b9fc2aa02a!8m2!3d25.5356448!4d84.8512966!16s%2Fm%2F04n5dz1?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" 
                 target="_blank"
                 rel="noreferrer"
                 className="bg-primary/[0.03] dark:bg-primary/[0.05] border border-primary/10 border-l-4 border-l-primary/30 rounded-xl p-4 flex items-center gap-4 hover:border-primary/20 hover:border-l-primary hover:bg-primary/[0.06] dark:hover:bg-primary/[0.08] hover:-translate-y-0.5 hover:shadow-sm transition-all duration-300 group no-underline"
@@ -220,7 +220,7 @@ export default function Contact() {
                 </div>
                 <div className="text-left">
                   <p className="font-syne text-[0.65rem] text-muted-text uppercase tracking-widest leading-none mb-1">Location</p>
-                  <p className="font-space text-primary text-sm sm:text-base leading-none mt-2">Rourkela, Odisha, India</p>
+                  <p className="font-space text-primary text-sm sm:text-base leading-none mt-2">Patna, Bihar, India</p>
                 </div>
               </a>
               <a 

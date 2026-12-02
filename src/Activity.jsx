@@ -576,12 +576,12 @@ export default function Activity() {
             <div className="text-left">
               <p className="font-space text-[0.95rem] text-muted-text mt-3.5 flex gap-1 items-center">
                 <a
-                  href="https://github.com/pranjal-sahu21"
+                  href="https://github.com/pratik50034"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:text-muted-text font-medium cursor-pointer transition-colors duration-200"
                 >
-                  @pranjal-sahu21
+                  @pratik50034
                 </a>{" "}
                 on Github{" "}
                 <img
@@ -779,12 +779,12 @@ export default function Activity() {
             <div className="text-left">
               <p className="font-space text-[0.95rem] text-muted-text mt-3.5 flex items-center gap-1">
                 <a
-                  href="https://leetcode.com/u/Pranjal_1619"
+                  href="https://leetcode.com/u/pratik_dear"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:text-muted-text font-medium cursor-pointer transition-colors duration-200"
                 >
-                  @pranjal_1619
+                  @pratik_dear
                 </a>{" "}
                 on LeetCode{" "}
                 <img
